@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kepler Exoplanet Classifier</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand" type="button" data-view="home" aria-label="Go to home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Kepler <strong>AI</strong></span>
+      </button>
+      <nav aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-view="home">Overview</button>
+        <button type="button" class="nav-link" data-view="predict">New analysis</button>
+      </nav>
+      <div class="status"><span></span> Model online</div>
+    </header>
+
+    <main>
+      <section class="view active" id="home-view" aria-labelledby="home-title">
+        <div class="hero-layout">
+          <div class="hero-copy">
+            <p class="eyebrow">Kepler Object of Interest analysis</p>
+            <h1 id="home-title">Can the signal be a real world?</h1>
+            <p class="lede">Analyze transit measurements with a trained neural network and estimate whether a Kepler signal is a confirmed planet or a false positive.</p>
+            <button class="primary-button" type="button" data-view="predict">
+              Start analysis <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+
+          <div class="orbital-visual" aria-label="Exoplanet visualization">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="planet"></div>
+            <div class="signal-card">
+              <span>Model accuracy</span>
+              <strong id="model-accuracy">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <article>
+            <span class="metric-number">11</span>
+            <h2>Physical inputs</h2>
+            <p>Transit and stellar measurements</p>
+          </article>
+          <article>
+            <span class="metric-number">64 + 32</span>
+            <h2>Hidden neurons</h2>
+            <p>Two-layer ReLU network</p>
+          </article>
+          <article>
+            <span class="metric-number">2</span>
+            <h2>Outcomes</h2>
+            <p>Planet or false positive</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="predict-view" aria-labelledby="predict-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Signal parameters</p>
+            <h1 id="predict-title">Enter observation details</h1>
+          </div>
+          <button class="text-button" type="button" id="fill-example">Use example values</button>
+        </div>
+
+        <div id="form-errors" class="form-errors" role="alert" hidden></div>
+        <form id="prediction-form" novalidate>
+          <div class="form-grid" id="prediction-fields"></div>
+          <div class="form-actions">
+            <button class="secondary-button" type="button" data-view="home">Cancel</button>
+            <button class="primary-button" type="submit" id="predict-button">
+              <span>Run prediction</span>
+              <span class="button-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="view" id="result-view" aria-labelledby="result-title">
+        <div class="result-layout">
+          <article class="result-main">
+            <p class="eyebrow">Analysis complete</p>
+            <div class="result-icon" id="result-icon" aria-hidden="true"></div>
+            <h1 id="result-title">Prediction result</h1>
+            <div class="result-label" id="result-label">--</div>
+            <p class="result-summary" id="result-summary"></p>
+
+            <div class="probability-panel">
+              <div class="probability-row">
+                <span>Confirmed planet</span>
+                <strong id="planet-probability">--</strong>
+              </div>
+              <div class="probability-track"><div id="planet-bar"></div></div>
+              <div class="probability-row false-positive-row">
+                <span>False positive</span>
+                <strong id="fp-probability">--</strong>
+              </div>
+              <div class="probability-track false-positive-track"><div id="fp-bar"></div></div>
+            </div>
+
+            <div class="result-actions">
+              <button class="primary-button" type="button" id="try-again">Analyze again</button>
+              <button class="secondary-button" type="button" data-view="home">Return home</button>
+            </div>
+          </article>
+
+          <aside class="submitted-panel">
+            <h2>Submitted values</h2>
+            <div id="submitted-values"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

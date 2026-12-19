@@ -1,0 +1,29 @@
+{
+  "features": [
+    "koi_period",
+    "koi_duration",
+    "koi_depth",
+    "koi_prad",
+    "koi_teq",
+    "koi_insol",
+    "koi_model_snr",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "koi_impact"
+  ],
+  "accuracy": 0.931,
+  "medians": {
+    "koi_period": 8.653052915,
+    "koi_duration": 3.9094499999999996,
+    "koi_depth": 510.5,
+    "koi_prad": 2.66,
+    "koi_teq": 917.0,
+    "koi_insol": 168.99,
+    "koi_model_snr": 30.5,
+    "koi_steff": 5780.0,
+    "koi_slogg": 4.438,
+    "koi_srad": 1.0,
+    "koi_impact": 0.5729
+  }
+}
