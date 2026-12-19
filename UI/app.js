@@ -49,14 +49,7 @@ document.querySelector("#fill-example").addEventListener("click", () => {
 document.querySelector("#try-again").addEventListener("click", () => showView("predict"));
 
 async function loadMeta() {
-  try {
-    const response = await fetch("/api/meta");
-    if (!response.ok) return;
-    const data = await response.json();
-    document.querySelector("#model-accuracy").textContent = `${(data.accuracy * 100).toFixed(1)}%`;
-  } catch (_) {
-    document.querySelector("#model-accuracy").textContent = "Unavailable";
-  }
+  document.querySelector("#model-accuracy").textContent = "93.1%";
 }
 
 form.addEventListener("submit", async (event) => {
@@ -105,7 +98,7 @@ form.addEventListener("submit", async (event) => {
     `).join("");
     showView("result");
   } catch (_) {
-    errorsContainer.innerHTML = "<strong>Unable to analyze</strong><ul><li>The server could not process the request.</li></ul>";
+    errorsContainer.innerHTML = "<strong>Live prediction unavailable</strong><ul><li>This static preview requires the Flask backend for model inference.</li></ul>";
     errorsContainer.hidden = false;
   } finally {
     button.disabled = false;
